@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero-car.jpg" media="(min-width: 768px)">
+<link rel="preload" as="image" href="/assets/hero-wide-full.jpg" media="(min-width: 768px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoWash","name":"Lakeway Auto Detail","url":"https://lakewayautodetail.com/","telephone":"+1-512-713-6269","image":"https://lakewayautodetail.com/assets/og.jpg","areaServed":["Lakeway","Bee Cave","Lake Travis","Steiner Ranch"],"priceRange":"$75-$160","sameAs":["https://www.facebook.com/profile.php?id=61571073343440","https://www.instagram.com/lakewayautodetail/","https://www.yelp.com/biz/X9HppYq0MdJj_SHB8N8piQ"]}
 </script>
@@ -45,7 +45,7 @@ header .logo img{height:62px;width:auto}
 header .notch{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:23px solid #fff}
 
 /* hero */
-.hero{position:relative;max-width:1120px;margin:0 auto;aspect-ratio:1920/1483;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-car.jpg) center bottom/cover no-repeat}
+.hero{position:relative;aspect-ratio:1920/1367;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-wide-full.jpg) center bottom/cover no-repeat}
 .hero:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52)}
 .hero-inner{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:110px 128px 120px}
 .hero .tag{font-size:22px;letter-spacing:.8px;line-height:1.45;max-width:380px;margin:0 0 22px;text-shadow:0 2px 3px rgba(0,0,0,.45)}
@@ -244,7 +244,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
 </section>
 
 <section class="section" id="packages">
-  <h2 class="section-title">Our Packages</h2>
+  <h2 class="section-title">Our Services</h2>
   <div class="narrow">
     <h3 class="cat">The Mobile Services</h3>
 
@@ -293,7 +293,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
     <hr class="rule">
 
     <h3 class="cat">Add On Services</h3>
-    <p class="addons-sub">Our add on services start at $15/each</p>
+    <p class="addons-sub">Our add on services start at $10/each</p>
 
     <div class="item">
       <div class="main">
@@ -323,8 +323,8 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
   <h2 class="section-title">Book Online</h2>
   <div class="wrap">
     <div id="cards" class="cards" style="max-width:1000px;margin:0 auto">
-      <div class="card"><h4>GOLD PACKAGE (Car Detailing)</h4><div class="meta">4 hrs &nbsp;|&nbsp; <span>$140</span></div><button class="btn btn-sm" data-svc="car">Book</button></div>
-      <div class="card"><h4>PLATINUM PACKAGE (SUV/Truck Detailing)</h4><div class="meta">5 hrs &nbsp;|&nbsp; <span>$160</span></div><button class="btn btn-sm" data-svc="suv">Book</button></div>
+      <div class="card"><h4>Car Detailing</h4><div class="meta">4 hrs &nbsp;|&nbsp; <span>$140</span></div><button class="btn btn-sm" data-svc="car">Book</button></div>
+      <div class="card"><h4>SUV and Truck Detailing</h4><div class="meta">5 hrs &nbsp;|&nbsp; <span>$160</span></div><button class="btn btn-sm" data-svc="suv">Book</button></div>
       <div class="card"><h4>INTERIOR CLEANING</h4><div class="meta">2 hrs &nbsp;|&nbsp; <span>$75</span></div><button class="btn btn-sm" data-svc="interior">Book</button></div>
     </div>
 
@@ -364,7 +364,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
             <div class="fld"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="2"></textarea></div>
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="total"><span>Estimated total</span><span id="totalLbl"></span></div>
-            <p class="fine">Pay later. Nothing is charged online. Our pricing reflects most vehicles in average condition.</p>
+            <p class="fine">Pay later. Nothing is charged online. Our pricing reflects most vehicles in average condition. Any additional cost will always be discussed before work begins.</p>
             <div class="err" id="bookErr"></div>
             <button class="btn" id="bookBtn" type="submit">Confirm Booking</button>
           </form>
@@ -472,10 +472,10 @@ fbq('consent',CONSENT?'grant':'revoke');fbq('init','282429905966327');fbq('track
 'use strict';
 var API='https://kadenryan100--lad-booking-web.us-east.modal.run';
 var SVC={
-  car:{key:'car',title:'GOLD PACKAGE (Car Detailing)',hours:4,price:140,
-       desc:'Our GOLD package includes complete detailing of your car. Exterior washing, rim cleaning, interior cleaning and vacuuming to keep your vehicle looking its best.'},
-  suv:{key:'suv',title:'PLATINUM PACKAGE (SUV/Truck Detailing)',hours:5,price:160,
-       desc:'Our mobile PLATINUM Package includes complete detailing of your SUV or truck. Exterior washing, rim cleaning, interior cleaning, and vacuuming.'},
+  car:{key:'car',title:'Car Detailing',hours:4,price:140,
+       desc:'Complete detailing of your car. Exterior washing, rim cleaning, interior cleaning and vacuuming to keep your vehicle looking its best.'},
+  suv:{key:'suv',title:'SUV and Truck Detailing',hours:5,price:160,
+       desc:'Complete detailing of your SUV or truck. Exterior washing, rim cleaning, interior cleaning, and vacuuming.'},
   interior:{key:'interior',title:'INTERIOR CLEANING',hours:2,price:75,
        desc:'An affordable way to get your vehicle’s interior cleaned without paying for a full detail. This is an interior cleaning service, not a full interior detail.'}
 };
@@ -498,19 +498,24 @@ function chicagoToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Americ
 function loadMonth(y,m,force){
   var key=y+'-'+m;
   if(state.loaded[key]&&!force)return Promise.resolve();
+  state.pend=state.pend||{};
+  if(state.pend[key]&&!force)return state.pend[key];
   var start=iso(y,m,1);
-  return fetch(API+'/availability?start='+start+'&days=31').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var p=fetch(API+'/availability?start='+start+'&days=31').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
     state.today=j.today;
     Object.keys(j.days).forEach(function(k){state.days[k]=j.days[k]});
     state.loaded[key]=true;
-  });
+    delete state.pend[key];
+  },function(e){delete state.pend[key];throw e});
+  state.pend[key]=p;
+  return p;
 }
 
 /* ---------- calendar ---------- */
 function dayClass(k){
   var d=state.days[k];
   if(!d)return {c:'',l:''};
-  if(d.status==='booked')return {c:'booked',l:'Booked'};
+  if(d.status==='booked')return {c:'booked',l:''};
   if(d.status==='open'){
     var sl=(d.slots||{})[state.svc]||[];
     return sl.length?{c:'open',l:''}:{c:'blocked',l:''};
@@ -538,7 +543,7 @@ function showMonth(y,m){
   state.y=y;state.m=m;
   $('cal').style.opacity='.45';
   renderCal();
-  loadMonth(y,m).then(function(){$('cal').style.opacity='1';renderCal();})
+  loadMonth(y,m).then(function(){$('cal').style.opacity='1';renderCal();renderTimes();})
   .catch(function(){$('cal').style.opacity='1';$('timesBox').innerHTML='Online booking is having trouble loading. Please call or text <a href="sms:+15127136269">512-713-6269</a> to book.';});
 }
 function renderTimes(){
@@ -678,7 +683,10 @@ if(q&&SVC[q]){openBooker(q);setTimeout(function(){$('book').scrollIntoView()},50
 // warm the API (Modal cold start) so the calendar opens fast
 // and again when someone starts the contact form (it may have gone idle while they read)
 var cw=0;document.addEventListener('focusin',function(e){if(!cw&&e.target.closest&&e.target.closest('#contactForm')){cw=1;fetch(API+'/').catch(function(){})}});
-var t0=chicagoToday().split('-');loadMonth(+t0[0],+t0[1]-1).catch(function(){});
+// then load the next months in the background, so flipping months is instant
+var t0=chicagoToday().split('-');loadMonth(+t0[0],+t0[1]-1).catch(function(){}).then(function(){
+  for(var i=1;i<=4;i++){var dm=new Date(+t0[0],+t0[1]-1+i,1);loadMonth(dm.getFullYear(),dm.getMonth()).catch(function(){})}
+});
 })();
 </script>
 </body>
