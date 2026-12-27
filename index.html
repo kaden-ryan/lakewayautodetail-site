@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero-test2.jpg" media="(min-width: 768px)">
+<link rel="preload" as="image" href="/assets/hero-test1.jpg" media="(min-width: 768px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoWash","name":"Lakeway Auto Detail","url":"https://lakewayautodetail.com/","telephone":"+1-512-713-6269","image":"https://lakewayautodetail.com/assets/og.jpg","areaServed":["Lakeway","Bee Cave","Lake Travis","Steiner Ranch"],"priceRange":"$75-$160","sameAs":["https://www.facebook.com/profile.php?id=61571073343440","https://www.instagram.com/lakewayautodetail/","https://www.yelp.com/biz/X9HppYq0MdJj_SHB8N8piQ"]}
 </script>
@@ -45,7 +45,7 @@ header .logo img{height:62px;width:auto}
 header .notch{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:23px solid #fff}
 
 /* hero */
-.hero{position:relative;aspect-ratio:1920/1382;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-test2.jpg) center bottom/cover no-repeat}
+.hero{position:relative;aspect-ratio:1920/1408;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-test1.jpg) center bottom/cover no-repeat}
 .hero:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52)}
 .hero-inner{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:110px 128px 120px}
 .hero .tag{font-size:22px;letter-spacing:.8px;line-height:1.45;max-width:380px;margin:0 0 22px;text-shadow:0 2px 3px rgba(0,0,0,.45)}
@@ -136,6 +136,8 @@ hr.rule{border:0;border-top:1px solid var(--ink);margin:16px 0 52px}
 .err.on{display:block}
 .done{display:none;text-align:center;padding:40px 24px;background:var(--soft)}
 .done.on{display:block}
+#booker.booked .bk-grid{grid-template-columns:1fr}
+#booker.booked .svc-info{display:none}
 .done h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--blue);font-size:30px;margin:0 0 14px}
 .done p{font-size:16px;line-height:28px;color:var(--ink);margin:0 0 8px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -204,7 +206,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
 @media (max-width:767px){
   header{height:96px}
   header .logo img{height:52px}
-  .hero{aspect-ratio:auto;min-height:calc(100vw * 1200 / 900 + 52px);background-image:url(/assets/hero-test2-mobile.jpg);background-size:100% auto;background-position:center top}
+  .hero{aspect-ratio:auto;min-height:calc(100vw * 1200 / 900 + 52px);background-image:url(/assets/hero-test1-mobile.jpg);background-size:100% auto;background-position:center top}
   .hero-inner{padding:36px 24px 96px;text-align:center}
   .hero .tag{font-size:18px;margin:0 auto 18px}
   .hero h1{font-size:44px;margin:0 auto 24px}
@@ -358,10 +360,10 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
             </div>
             <div class="fld"><label for="f-address">Service address (where the vehicle will be)*</label><input id="f-address" name="address" autocomplete="street-address" placeholder="Street, city, ZIP" required></div>
             <div class="row2">
-              <div class="fld"><label for="f-vehicle">Vehicle (year, make, model)</label><input id="f-vehicle" name="vehicle"></div>
+              <div class="fld"><label for="f-vehicle">Vehicle (make and model)</label><input id="f-vehicle" name="vehicle"></div>
               <div class="fld"><label for="f-email">Email (for your confirmation)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
             </div>
-            <div class="fld"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="2"></textarea></div>
+            <div class="fld"><label for="f-notes">Additional details</label><textarea id="f-notes" name="notes" rows="2"></textarea></div>
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="total"><span>Estimated total</span><span id="totalLbl"></span></div>
             <p class="fine">Pay later. Nothing is charged online. Our pricing reflects most vehicles in average condition. Any additional cost will always be discussed before work begins.</p>
@@ -568,7 +570,7 @@ function openBooker(svc){
   state.svc=svc;state.time=null;
   if(state.date){var sl=((state.days[state.date]||{}).slots||{})[svc]||[];if(!sl.length)state.date=null;}
   $('cards').style.display='none';$('booker').classList.add('on');
-  $('done').classList.remove('on');$('calWrap').style.display='';
+  $('done').classList.remove('on');$('booker').classList.remove('booked');$('calWrap').style.display='';
   renderSvc();renderTimes();hideDetails();
   var t=(state.today||chicagoToday()).split('-');
   if(!state.y){showMonth(+t[0],+t[1]-1)}else{renderCal()}
@@ -637,7 +639,8 @@ $('details').addEventListener('submit',function(e){
     var j=res.j;
     try{gtag('event','generate_lead',{service:state.svc});fbq('track','Schedule');}catch(_){}
     $('details').classList.remove('on');$('calWrap').style.display='none';
-    $('done').innerHTML='<h3>You\'re booked!</h3><p><b>'+j.service+'</b></p><p>'+j.when+'</p><p>'+escapeHtml(j.address)+'</p>'+
+    $('booker').classList.add('booked');
+    $('done').innerHTML='<h3>Thank you for your booking!</h3><p><b>'+j.service+'</b></p><p>'+j.when+'</p><p>'+escapeHtml(j.address)+'</p>'+
       (j.addons&&j.addons!=='none'?'<p>Add-ons: '+j.addons+'</p>':'')+'<p>Estimated total: '+j.total+' (pay later)</p>'+
       '<p style="margin-top:16px">We\'ll text you a reminder the day before. Need to change anything? Call or text <a href="sms:+15127136269">512-713-6269</a>.</p>';
     $('done').classList.add('on');$('done').scrollIntoView({behavior:'smooth',block:'center'});
