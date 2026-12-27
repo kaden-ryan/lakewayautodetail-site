@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero-bentley.jpg" media="(min-width: 768px)">
+<link rel="preload" as="image" href="/assets/hero-test1.jpg" media="(min-width: 768px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoWash","name":"Lakeway Auto Detail","url":"https://lakewayautodetail.com/","telephone":"+1-512-713-6269","image":"https://lakewayautodetail.com/assets/og.jpg","areaServed":["Lakeway","Bee Cave","Lake Travis","Steiner Ranch"],"priceRange":"$75-$160","sameAs":["https://www.facebook.com/profile.php?id=61571073343440","https://www.instagram.com/lakewayautodetail/","https://www.yelp.com/biz/X9HppYq0MdJj_SHB8N8piQ"]}
 </script>
@@ -45,7 +45,7 @@ header .logo img{height:62px;width:auto}
 header .notch{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:23px solid #fff}
 
 /* hero */
-.hero{position:relative;aspect-ratio:1920/1241;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-bentley.jpg) center/cover no-repeat}
+.hero{position:relative;aspect-ratio:1920/1408;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-test1.jpg) center bottom/cover no-repeat}
 .hero:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52)}
 .hero-inner{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:60px 128px}
 .hero .tag{font-size:22px;letter-spacing:.8px;line-height:1.45;max-width:380px;margin:0 0 22px;text-shadow:0 2px 3px rgba(0,0,0,.45)}
@@ -157,6 +157,7 @@ hr.rule{border:0;border-top:1px solid var(--ink);margin:16px 0 52px}
 .about .txt{text-align:center;padding:0 0 0 2px}
 .about h3{font-weight:400;font-size:22px;letter-spacing:1.2px;color:var(--ink);margin:0 0 36px}
 .about p{font-size:15.5px;line-height:28px;color:var(--ink);margin:0}
+.results img{order:2}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -208,7 +209,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
 @media (max-width:767px){
   header{height:96px}
   header .logo img{height:52px}
-  .hero{aspect-ratio:auto;min-height:calc(100vw * 1188 / 900 + 52px);background-image:url(/assets/hero-mobile-full.jpg);background-size:100% auto;background-position:center top}
+  .hero{aspect-ratio:auto;min-height:calc(100vw * 1200 / 900 + 52px);background-image:url(/assets/hero-test1-mobile.jpg);background-size:100% auto;background-position:center top}
   .hero-inner{padding:36px 24px 96px;text-align:center}
   .hero .tag{font-size:18px;margin:0 auto 18px}
   .hero h1{font-size:44px;margin:0 auto 24px}
@@ -225,6 +226,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
   .info>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
   .info p{font-size:18px;line-height:27px}
   .about,.contact{grid-template-columns:1fr;gap:32px}
+  .results img{order:0}
   .row2{grid-template-columns:1fr;gap:0}
   .day{height:42px}
   .day .n{width:36px;height:36px}
@@ -325,13 +327,25 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
   </div>
 </section>
 
+<section class="section" id="results">
+  <h2 class="section-title">Past Results</h2>
+  <div class="wrap about results">
+    <img src="/assets/past-bentley.jpg" alt="White Bentley Continental after a Lakeway Auto Detail detail" loading="lazy" width="1200" height="933">
+    <div class="txt">
+      <h3>See Our Work</h3>
+      <p>Want to see the quality of our work before you book? We post our finished details on Instagram.</p>
+      <p style="margin-top:28px"><a class="btn" href="https://www.instagram.com/lakewayautodetail/" target="_blank" rel="noopener">See Past Results on Instagram</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="book">
   <h2 class="section-title">Book Online</h2>
   <div class="wrap">
     <div id="cards" class="cards" style="max-width:1000px;margin:0 auto">
       <div class="card"><h4>Car Detailing</h4><div class="meta">4 hrs &nbsp;|&nbsp; <span>$140</span></div><button class="btn btn-sm" data-svc="car">Book</button></div>
       <div class="card"><h4>SUV and Truck Detailing</h4><div class="meta">5 hrs &nbsp;|&nbsp; <span>$160</span></div><button class="btn btn-sm" data-svc="suv">Book</button></div>
-      <div class="card"><h4>INTERIOR CLEANING</h4><div class="meta">2 hrs &nbsp;|&nbsp; <span>$75</span></div><button class="btn btn-sm" data-svc="interior">Book</button></div>
+      <div class="card"><h4>Interior Cleaning</h4><div class="meta">2 hrs &nbsp;|&nbsp; <span>$75</span></div><button class="btn btn-sm" data-svc="interior">Book</button></div>
     </div>
 
     <div id="booker">
@@ -482,7 +496,7 @@ var SVC={
        desc:'Complete detailing of your car. Exterior washing, rim cleaning, interior cleaning and vacuuming to keep your vehicle looking its best.'},
   suv:{key:'suv',title:'SUV and Truck Detailing',hours:5,price:160,
        desc:'Complete detailing of your SUV or truck. Exterior washing, rim cleaning, interior cleaning, and vacuuming.'},
-  interior:{key:'interior',title:'INTERIOR CLEANING',hours:2,price:75,
+  interior:{key:'interior',title:'Interior Cleaning',hours:2,price:75,
        desc:'An affordable way to get your vehicle’s interior cleaned without paying for a full detail. This is an interior cleaning service, not a full interior detail.'}
 };
 var ADDONS=[
