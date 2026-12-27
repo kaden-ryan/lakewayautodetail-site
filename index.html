@@ -701,7 +701,8 @@ $('details').addEventListener('submit',function(e){
     $('booker').classList.add('booked');
     $('done').innerHTML='<h3>Thank you for your booking!</h3><p><b>'+j.service+'</b></p><p>'+j.when+'</p><p>'+escapeHtml(j.address)+'</p>'+
       (j.addons&&j.addons!=='none'?'<p>Add-ons: '+j.addons+'</p>':'')+'<p>Estimated total: '+j.total+' (pay later)</p>'+
-      '<p style="margin-top:16px">We\'ll text you a reminder the day before. Need to change anything? Call or text <a href="sms:+15127136269">512-713-6269</a>.</p>';
+      '<p style="margin-top:16px">We\'ll text you a reminder the day before.</p><p>Need to change anything? Call or text <a href="sms:+15127136269">512-713-6269</a>.</p>'+
+      '<p style="margin-top:22px"><a class="btn" href="/">Back to Home</a></p>';
     $('done').classList.add('on');$('done').scrollIntoView({behavior:'smooth',block:'center'});
     f.reset();state.loaded={};state.date=null;state.time=null;
   })
@@ -744,7 +745,9 @@ var q=new URLSearchParams(location.search).get('service');
 if(q&&SVC[q]){openBooker(q);setTimeout(function(){$('book').scrollIntoView()},50)}
 // warm the API (Modal cold start) so the calendar opens fast
 // and again when someone starts the contact form (it may have gone idle while they read)
-var cw=0;document.addEventListener('focusin',function(e){if(!cw&&e.target.closest&&e.target.closest('#contactForm')){cw=1;fetch(API+'/').catch(function(){})}});
+// also while someone is using the booking panel; at most one ping per 4 minutes
+var lastPing=Date.now();function warm(e){if(Date.now()-lastPing<240000)return;if(e.target.closest&&e.target.closest('#booker,#contactForm')){lastPing=Date.now();fetch(API+'/').catch(function(){})}}
+document.addEventListener('focusin',warm);document.addEventListener('pointerdown',warm);
 // then load the next months in the background, so flipping months is instant
 var t0=chicagoToday().split('-');loadMonth(+t0[0],+t0[1]-1).catch(function(){}).then(function(){
   for(var i=1;i<=4;i++){var dm=new Date(+t0[0],+t0[1]-1+i,1);loadMonth(dm.getFullYear(),dm.getMonth()).catch(function(){})}
