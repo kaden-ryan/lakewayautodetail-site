@@ -404,7 +404,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
     <img src="/assets/about-sign.jpg" alt="Lakeway Auto Detail mobile setup in a client's driveway" loading="lazy" width="1200" height="933">
     <div class="txt">
       <h3>Our Story</h3>
-      <p>Lakeway Auto Detail was originally founded in 2025 by two Lake Travis high school students and was built from a genuine passion for cars. We have grown over the years from a car detailing side hustle to a professional mobile detailing business. We know how much of a difference a clean, well-maintained vehicle can make, which is why we put care into every detail, leaving your car looking and feeling refreshed. Today we are owner operated with the goal of providing the best quality service possible.</p>
+      <p>Lakeway Auto Detail was originally founded in 2024 by two Lake Travis high school students and was built from a genuine passion for cars. We have grown over the years from a car detailing side hustle to a professional mobile detailing business. We know how much of a difference a clean, well-maintained vehicle can make, which is why we put care into every detail, leaving your car looking and feeling refreshed. Today we are owner operated with the goal of providing the best quality service possible.</p>
     </div>
   </div>
 </section>
@@ -426,7 +426,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
         <div class="err" id="contactErr"></div>
         <div style="text-align:center"><button class="btn" id="contactBtn" type="submit" style="padding:18px 32px">Send</button></div>
       </form>
-      <div class="sent" id="sent">Thank you for your inquiry! We will get back to you within 48 hours. Kaden &amp; Max</div>
+      <div class="sent" id="sent">Thank you for your inquiry! We will get back to you within 24 hours.</div>
     </div>
     <div class="side">
       <h3>Lakeway Auto Detail</h3>
@@ -676,6 +676,8 @@ $('cookieOk').onclick=function(){localStorage.setItem('lad_cookie','1');$('cooki
 var q=new URLSearchParams(location.search).get('service');
 if(q&&SVC[q]){openBooker(q);setTimeout(function(){$('book').scrollIntoView()},50)}
 // warm the API (Modal cold start) so the calendar opens fast
+// and again when someone starts the contact form (it may have gone idle while they read)
+var cw=0;document.addEventListener('focusin',function(e){if(!cw&&e.target.closest&&e.target.closest('#contactForm')){cw=1;fetch(API+'/').catch(function(){})}});
 var t0=chicagoToday().split('-');loadMonth(+t0[0],+t0[1]-1).catch(function(){});
 })();
 </script>
