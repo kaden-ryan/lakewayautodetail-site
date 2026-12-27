@@ -54,7 +54,8 @@ section[id]{scroll-margin-top:12px}
 /* past results */
 /* light blue from Past Results to the footer; Past Results fades in from white */
 .band{background:#eef4fa}
-#results.band{background:linear-gradient(180deg,#fff 0,#eef4fa 260px)}
+/* the fade sits in the empty space at the bottom of Booking Information, so Past Results starts fully blue */
+#info{background:linear-gradient(180deg,#fff calc(100% - 150px),#eef4fa 100%)}
 .band .card,.band .times-box,.band .done,.band .sent{background:#fff}
 .band .card{border-color:#dbe6f0}
 .frame{position:relative}
