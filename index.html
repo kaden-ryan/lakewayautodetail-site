@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero.jpg" media="(min-width: 768px)">
+<link rel="preload" as="image" href="/assets/hero-full.jpg" media="(min-width: 768px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoWash","name":"Lakeway Auto Detail","url":"https://lakewayautodetail.com/","telephone":"+1-512-713-6269","image":"https://lakewayautodetail.com/assets/og.jpg","areaServed":["Lakeway","Bee Cave","Lake Travis","Steiner Ranch"],"priceRange":"$75-$160","sameAs":["https://www.facebook.com/profile.php?id=61571073343440","https://www.instagram.com/lakewayautodetail/","https://www.yelp.com/biz/X9HppYq0MdJj_SHB8N8piQ"]}
 </script>
@@ -45,7 +45,7 @@ header .logo img{height:62px;width:auto}
 header .notch{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:23px solid #fff}
 
 /* hero */
-.hero{position:relative;min-height:800px;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero.jpg) center/cover no-repeat}
+.hero{position:relative;aspect-ratio:1920/1287;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#111 url(/assets/hero-full.jpg) center bottom/cover no-repeat}
 .hero:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.52)}
 .hero-inner{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:110px 128px 120px}
 .hero .tag{font-size:22px;letter-spacing:.8px;line-height:1.45;max-width:380px;margin:0 0 22px;text-shadow:0 2px 3px rgba(0,0,0,.45)}
@@ -149,7 +149,7 @@ hr.rule{border:0;border-top:1px solid var(--ink);margin:16px 0 52px}
 
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.about img{width:100%;height:auto;aspect-ratio:1200/933;object-fit:cover}
 .about .txt{text-align:center;padding:0 0 0 2px}
 .about h3{font-weight:400;font-size:22px;letter-spacing:1.2px;color:var(--ink);margin:0 0 36px}
 .about p{font-size:15.5px;line-height:28px;color:var(--ink);margin:0}
@@ -192,16 +192,20 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
 .cookie p{font-size:16px;line-height:28px;margin:0 0 18px}
 .cookie button{width:100%;background:#fff;color:var(--ink);border:0;padding:12px;font-weight:700;letter-spacing:1px;font-size:12px;cursor:pointer}
 
+@media (max-width:1100px){
+  .hero-inner{padding:50px 128px 100px}
+  .hero h1{font-size:52px}
+}
 @media (max-width:900px){
-  .hero-inner{padding:90px 40px 120px}
+  .hero-inner{padding:50px 40px 100px}
   .bk-grid{grid-template-columns:1fr;gap:40px}
   .svc-info{order:-1}
 }
 @media (max-width:767px){
   header{height:96px}
   header .logo img{height:52px}
-  .hero{min-height:640px;background-image:url(/assets/hero-mobile.jpg)}
-  .hero-inner{padding:80px 24px 120px;text-align:center}
+  .hero{aspect-ratio:900/1188;background-image:url(/assets/hero-mobile-full.jpg)}
+  .hero-inner{padding:36px 24px 96px;text-align:center}
   .hero .tag{font-size:18px;margin:0 auto 18px}
   .hero h1{font-size:44px;margin:0 auto 24px}
   .hero .call{font-size:19px}
@@ -397,7 +401,7 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
 <section class="section" id="about">
   <h2 class="section-title">About Lakeway Auto Detail</h2>
   <div class="wrap about">
-    <img src="/assets/about.jpg" alt="Lakeway Auto Detail mobile setup in a client's driveway" loading="lazy" width="1200" height="600">
+    <img src="/assets/about-sign.jpg" alt="Lakeway Auto Detail mobile setup in a client's driveway" loading="lazy" width="1200" height="933">
     <div class="txt">
       <h3>Our Story</h3>
       <p>Lakeway Auto Detail was built from a genuine passion for cars and the satisfaction that comes from seeing a vehicle transformed. We know how much of a difference a clean, well-maintained vehicle can make, which is why we focus on delivering quality results. Our goal is simple: provide the best service we can and leave every vehicle looking refreshed inside and out.</p>
