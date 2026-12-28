@@ -44,7 +44,7 @@ header{position:relative;background:#fff;height:118px;display:flex;align-items:c
 header .logo img{height:62px;width:auto}
 header .notch{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:23px solid #fff}
 
-header{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;padding:0 48px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px;padding:0 48px}
 /* slim bar above the header with the phone number */
 .topbar{background:var(--blue);text-align:center;padding:8px 12px;font-size:14px;letter-spacing:.6px}
 .topbar a{color:#fff;text-decoration:none;font-weight:700}
@@ -234,6 +234,9 @@ footer .copy{font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
   .hero h1{font-size:52px}
 }
 @media (max-width:900px){
+  header{gap:12px;padding:0 12px}
+  .nav a{padding:8px 9px;font-size:10.5px;letter-spacing:.5px}
+  .nav a:after{left:9px;right:9px}
   .hero-inner{padding:40px 40px}
   .bk-grid{grid-template-columns:1fr;gap:40px}
   .svc-info{order:-1}
